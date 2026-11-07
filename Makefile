@@ -7,7 +7,7 @@ build:
 test: build
 	mkdir -p out/test
 	javac --release 17 -encoding UTF-8 -cp out/main -d out/test tests/depviz/*.java
-	java -cp out/main:out/test depviz.MainTest
+	java -cp out/main:out/test depviz.AllTests
 
 demo:
 	sh tests/demo_errors.sh

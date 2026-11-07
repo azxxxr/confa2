@@ -2,10 +2,12 @@ package depviz;
 
 import java.io.PrintStream;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 public final class Main {
     public static final int EXIT_OK = 0;
+    public static final int EXIT_ERROR = 1;
     public static final int EXIT_USAGE = 2;
 
     private static final String USAGE = "Использование: depviz -p <пакет> -r <репозиторий> [-t] [-o <файл.svg>] [-a]";
@@ -23,14 +25,33 @@ public final class Main {
             if (values.containsKey(Option.HELP)) {
                 printHelp(out);
             } else {
-                ConfigValidator.validate(values).toKeyValueLines().forEach(out::println);
+                execute(ConfigValidator.validate(values), out);
             }
             return EXIT_OK;
         } catch (ConfigException e) {
             e.errors().forEach(error -> err.println("Ошибка: " + error));
             err.println(USAGE);
             return EXIT_USAGE;
+        } catch (DependencyException e) {
+            err.println("Ошибка: " + e.getMessage());
+            return EXIT_ERROR;
         }
+    }
+
+    private static void execute(Config config, PrintStream out) throws DependencyException {
+        if (config.testMode()) {
+            throw new DependencyException("Работа с тестовым репозиторием появится на этапе 3");
+        }
+        AptPackageIndex index = AptRepositoryLoader.load(config.repository());
+        printDirectDependencies(config.packageName(), index.directDependencies(config.packageName()), out);
+    }
+
+    private static void printDirectDependencies(String packageName, List<String> dependencies, PrintStream out) {
+        out.println("Прямые зависимости пакета " + packageName + ":");
+        if (dependencies.isEmpty()) {
+            out.println("  (нет зависимостей)");
+        }
+        dependencies.forEach(dependency -> out.println("  " + dependency));
     }
 
     private static void printHelp(PrintStream out) {
@@ -40,5 +61,6 @@ public final class Main {
         out.println("Значение можно указать через пробел или через '=': -p curl, --package=curl.");
         out.println("Флагам можно явно задать значение: --test-mode=true, --ascii-tree=false.");
         out.println("Файл графа по умолчанию: " + ConfigValidator.DEFAULT_OUTPUT);
+        out.println("Если URL не указывает на файл Packages, берётся " + AptRepositoryLoader.DEFAULT_INDEX_PATH);
     }
 }
