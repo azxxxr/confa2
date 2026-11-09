@@ -32,6 +32,8 @@ final class AptPackageIndexTest {
         Check.equal(List.of(), index.directDependencies("libc6"), "пакет без зависимостей");
         Check.equal(List.of("mawk"), index.providersOf("awk"), "виртуальный пакет");
         Check.isTrue(index.contains("mawk") && !index.contains("awk"), "реальные и виртуальные пакеты");
+        Check.equal(List.of("mawk"), index.dependencies("awk"), "виртуальный пакет ведёт к поставщику");
+        Check.equal(List.of(), index.dependencies("missing"), "отсутствующий пакет — лист");
         expectError(index, "awk", "виртуальный");
         expectError(index, "missing", "не найден");
         Check.equal(List.of(), AptPackageIndex.parseDependencyField(null), "пустое поле");

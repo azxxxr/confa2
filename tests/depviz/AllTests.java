@@ -8,6 +8,8 @@ public final class AllTests {
         MainTest.run();
         AptPackageIndexTest.run();
         AptRepositoryLoaderTest.run();
+        TestRepositoryTest.run();
+        DependencyGraphTest.run();
         if (Check.failures() > 0) {
             System.out.println("Упавших тестов: " + Check.failures());
             System.exit(1);

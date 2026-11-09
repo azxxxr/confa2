@@ -1,6 +1,7 @@
 package depviz;
 
 import java.io.PrintStream;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -39,19 +40,30 @@ public final class Main {
     }
 
     private static void execute(Config config, PrintStream out) throws DependencyException {
-        if (config.testMode()) {
-            throw new DependencyException("Работа с тестовым репозиторием появится на этапе 3");
-        }
-        AptPackageIndex index = AptRepositoryLoader.load(config.repository());
-        printDirectDependencies(config.packageName(), index.directDependencies(config.packageName()), out);
+        DependencyGraph graph = DependencyGraph.build(config.packageName(), openSource(config));
+        printGraph(graph, out);
     }
 
-    private static void printDirectDependencies(String packageName, List<String> dependencies, PrintStream out) {
-        out.println("Прямые зависимости пакета " + packageName + ":");
-        if (dependencies.isEmpty()) {
-            out.println("  (нет зависимостей)");
+    static DependencySource openSource(Config config) throws DependencyException {
+        if (config.testMode()) {
+            return TestRepository.load(Path.of(config.repository()));
         }
-        dependencies.forEach(dependency -> out.println("  " + dependency));
+        return AptRepositoryLoader.load(config.repository());
+    }
+
+    private static void printGraph(DependencyGraph graph, PrintStream out) {
+        out.println("Граф зависимостей пакета " + graph.root() + ":");
+        for (String name : graph.nodes()) {
+            List<String> dependencies = graph.dependenciesOf(name);
+            String targets = dependencies.isEmpty() ? "(нет зависимостей)" : String.join(", ", dependencies);
+            out.println("  " + name + " -> " + targets);
+        }
+        out.println("Пакетов: " + graph.nodes().size() + ", связей: " + graph.edgeCount());
+        List<List<String>> cycles = graph.cycles();
+        if (cycles.isEmpty()) {
+            out.println("Циклических зависимостей нет");
+        }
+        cycles.forEach(cycle -> out.println("Циклическая зависимость: " + String.join(" -> ", cycle)));
     }
 
     private static void printHelp(PrintStream out) {

@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-public final class AptPackageIndex {
+public final class AptPackageIndex implements DependencySource {
     private static final Pattern STANZA_SEPARATOR = Pattern.compile("\\n[ \\t]*\\n");
     private static final Pattern VERSION_OR_ARCH = Pattern.compile("\\(.*?\\)|\\[.*?\\]|<.*?>");
     private static final String ALTERNATIVE_SEPARATOR = "\\|";
@@ -39,6 +39,16 @@ public final class AptPackageIndex {
         return providers.getOrDefault(name, List.of());
     }
 
+    @Override
+    public List<String> dependencies(String name) {
+        if (contains(name)) {
+            return dependencies.get(name);
+        }
+        List<String> provided = providersOf(name);
+        return provided.isEmpty() ? List.of() : List.of(provided.get(0));
+    }
+
+    @Override
     public List<String> directDependencies(String name) throws DependencyException {
         if (contains(name)) {
             return dependencies.get(name);

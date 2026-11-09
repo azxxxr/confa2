@@ -5,7 +5,7 @@
 
 ## Текущий этап
 
-[Этап 2. Сбор данных](README2.md)
+[Этап 3. Основные операции](README3.md)
 
 Документация других этапов находится в их коммитах:
 
@@ -22,7 +22,7 @@ git switch --detach <коммит>
 Нужен JDK 17 или новее.
 
 ```bash
-./run.sh -p curl -r http://archive.ubuntu.com/ubuntu
+./run.sh -t -r tests/data/cycle.txt -p A
 ```
 
 ```bash

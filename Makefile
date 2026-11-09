@@ -11,6 +11,7 @@ test: build
 
 demo:
 	sh tests/demo_errors.sh
+	sh tests/demo_graph.sh
 
 clean:
 	rm -rf out

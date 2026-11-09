@@ -13,6 +13,7 @@ final class MainTest {
 
     static void run() {
         testHelp();
+        testGraphOutput();
         testBooleanFlags();
         testArgumentErrors();
         testPackageErrors();
@@ -24,6 +25,16 @@ final class MainTest {
     private static void testHelp() {
         expectOutput("Использование", "--help");
         expectOutput("Packages.gz", "-h");
+    }
+
+    private static void testGraphOutput() {
+        expectOutput("A -> B, C", "-t", "-r", REPO_FILE, "-p", "A");
+        expectOutput("Пакетов: 4, связей: 4", "-t", "-r", REPO_FILE, "-p", "A");
+        expectOutput("Циклических зависимостей нет", "-t", "-r", REPO_FILE, "-p", "A");
+        expectOutput("Циклическая зависимость: A -> B -> C -> A", "-t", "-r", "tests/data/cycle.txt", "-p", "A");
+        expectOutput("D -> (нет зависимостей)", "-t", "-r", REPO_FILE, "-p", "D");
+        check(Main.EXIT_ERROR, "не описан", "-t", "-r", REPO_FILE, "-p", "Z");
+        check(Main.EXIT_ERROR, "Строка 2", "-t", "-r", "tests/data/invalid.txt", "-p", "A");
     }
 
     private static void testBooleanFlags() {
