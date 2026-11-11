@@ -10,6 +10,7 @@ public final class AllTests {
         AptRepositoryLoaderTest.run();
         TestRepositoryTest.run();
         DependencyGraphTest.run();
+        LoadOrderTest.run();
         if (Check.failures() > 0) {
             System.out.println("Упавших тестов: " + Check.failures());
             System.exit(1);

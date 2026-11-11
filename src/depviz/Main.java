@@ -41,7 +41,7 @@ public final class Main {
 
     private static void execute(Config config, PrintStream out) throws DependencyException {
         DependencyGraph graph = DependencyGraph.build(config.packageName(), openSource(config));
-        printGraph(graph, out);
+        printLoadOrder(graph, LoadOrder.of(graph), out);
     }
 
     static DependencySource openSource(Config config) throws DependencyException {
@@ -51,19 +51,16 @@ public final class Main {
         return AptRepositoryLoader.load(config.repository());
     }
 
-    private static void printGraph(DependencyGraph graph, PrintStream out) {
-        out.println("Граф зависимостей пакета " + graph.root() + ":");
-        for (String name : graph.nodes()) {
-            List<String> dependencies = graph.dependenciesOf(name);
-            String targets = dependencies.isEmpty() ? "(нет зависимостей)" : String.join(", ", dependencies);
-            out.println("  " + name + " -> " + targets);
+    private static void printLoadOrder(DependencyGraph graph, LoadOrder order, PrintStream out) {
+        out.println("Порядок загрузки зависимостей пакета " + graph.root() + ":");
+        List<String> packages = order.packages();
+        for (int i = 0; i < packages.size(); i++) {
+            out.println("  " + (i + 1) + ". " + packages.get(i));
         }
-        out.println("Пакетов: " + graph.nodes().size() + ", связей: " + graph.edgeCount());
-        List<List<String>> cycles = graph.cycles();
-        if (cycles.isEmpty()) {
-            out.println("Циклических зависимостей нет");
+        for (List<String> edge : order.skippedEdges()) {
+            out.println("Цикл: " + edge.get(0) + " зависит от " + edge.get(1)
+                    + ", который ещё загружается; зависимость пропущена");
         }
-        cycles.forEach(cycle -> out.println("Циклическая зависимость: " + String.join(" -> ", cycle)));
     }
 
     private static void printHelp(PrintStream out) {
