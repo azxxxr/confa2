@@ -1,0 +1,24 @@
+Граф пакета wget: пакетов 11, связей 20
+Описание на языке D2: docs/examples/wget.d2
+Изображение SVG: docs/examples/wget.svg
+wget
+├── libc6
+│   └── libgcc-s1
+│       ├── gcc-14-base
+│       └── libc6 (цикл)
+├── libidn2-0
+│   ├── libc6 (*)
+│   └── libunistring5
+│       └── libc6 (*)
+├── libpcre2-8-0
+│   └── libc6 (*)
+├── libpsl5t64
+│   ├── libidn2-0 (*)
+│   ├── libc6 (*)
+│   └── libunistring5 (*)
+├── libssl3t64
+│   └── libc6 (*)
+├── libuuid1
+│   └── libc6 (*)
+└── zlib1g
+    └── libc6 (*)

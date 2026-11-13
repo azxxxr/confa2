@@ -29,3 +29,6 @@ out/
 .vscode/
 *.iml
 .DS_Store
+
+/*.svg
+/*.d2

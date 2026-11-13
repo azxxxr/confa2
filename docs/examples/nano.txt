@@ -1,0 +1,13 @@
+Граф пакета nano: пакетов 6, связей 9
+Описание на языке D2: docs/examples/nano.d2
+Изображение SVG: docs/examples/nano.svg
+nano
+├── libc6
+│   └── libgcc-s1
+│       ├── gcc-14-base
+│       └── libc6 (цикл)
+├── libncursesw6
+│   ├── libtinfo6
+│   │   └── libc6 (*)
+│   └── libc6 (*)
+└── libtinfo6 (*)

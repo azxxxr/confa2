@@ -5,7 +5,7 @@
 
 ## Текущий этап
 
-[Этап 4. Дополнительные операции](README4.md)
+[Этап 5. Визуализация](README5.md)
 
 Документация других этапов находится в их коммитах:
 
@@ -22,7 +22,7 @@ git switch --detach <коммит>
 Нужен JDK 17 или новее.
 
 ```bash
-./run.sh -t -r tests/data/cycle.txt -p A
+./run.sh -p nano -r http://archive.ubuntu.com/ubuntu -o nano.svg -a
 ```
 
 ```bash

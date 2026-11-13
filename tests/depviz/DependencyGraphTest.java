@@ -20,6 +20,7 @@ final class DependencyGraphTest {
         DependencyGraph cycle = graph("A", "A: B", "B: C", "C: A D", "D:");
         Check.equal(List.of("A", "B", "C", "D"), cycle.nodes(), "цикл обходится один раз");
         Check.equal(List.of(List.of("A", "B", "C", "A")), cycle.cycles(), "найден цикл");
+        Check.equal(java.util.Set.of(List.of("C", "A")), cycle.cycleEdges(), "ребро, замыкающее цикл");
 
         DependencyGraph self = graph("A", "A: A B", "B:");
         Check.equal(List.of(List.of("A", "A")), self.cycles(), "петля");

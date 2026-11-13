@@ -1,0 +1,89 @@
+Граф пакета curl: пакетов 36, связей 85
+Описание на языке D2: docs/examples/curl.d2
+Изображение SVG: docs/examples/curl.svg
+curl
+├── libc6
+│   └── libgcc-s1
+│       ├── gcc-14-base
+│       └── libc6 (цикл)
+├── libcurl4t64
+│   ├── libbrotli1
+│   │   └── libc6 (*)
+│   ├── libc6 (*)
+│   ├── libgssapi-krb5-2
+│   │   ├── libkrb5-3
+│   │   │   ├── libkrb5support0
+│   │   │   │   └── libc6 (*)
+│   │   │   ├── libc6 (*)
+│   │   │   ├── libcom-err2
+│   │   │   │   └── libc6 (*)
+│   │   │   ├── libk5crypto3
+│   │   │   │   ├── libc6 (*)
+│   │   │   │   └── libkrb5support0 (*)
+│   │   │   ├── libkeyutils1
+│   │   │   │   └── libc6 (*)
+│   │   │   └── libssl3t64
+│   │   │       └── libc6 (*)
+│   │   ├── libc6 (*)
+│   │   ├── libcom-err2 (*)
+│   │   ├── libk5crypto3 (*)
+│   │   └── libkrb5support0 (*)
+│   ├── libidn2-0
+│   │   ├── libc6 (*)
+│   │   └── libunistring5
+│   │       └── libc6 (*)
+│   ├── libldap2
+│   │   ├── libc6 (*)
+│   │   ├── libgnutls30t64
+│   │   │   ├── libc6 (*)
+│   │   │   ├── libgmp10
+│   │   │   │   └── libc6 (*)
+│   │   │   ├── libhogweed6t64
+│   │   │   │   ├── libc6 (*)
+│   │   │   │   ├── libgmp10 (*)
+│   │   │   │   └── libnettle8t64
+│   │   │   │       └── libc6 (*)
+│   │   │   ├── libidn2-0 (*)
+│   │   │   ├── libnettle8t64 (*)
+│   │   │   ├── libp11-kit0
+│   │   │   │   ├── libc6 (*)
+│   │   │   │   └── libffi8
+│   │   │   │       └── libc6 (*)
+│   │   │   ├── libtasn1-6
+│   │   │   │   └── libc6 (*)
+│   │   │   └── libunistring5 (*)
+│   │   └── libsasl2-2
+│   │       ├── libsasl2-modules-db
+│   │       │   ├── libc6 (*)
+│   │       │   └── libdb5.3t64
+│   │       │       └── libc6 (*)
+│   │       ├── libc6 (*)
+│   │       └── libssl3t64 (*)
+│   ├── libnghttp2-14
+│   │   └── libc6 (*)
+│   ├── libpsl5t64
+│   │   ├── libidn2-0 (*)
+│   │   ├── libc6 (*)
+│   │   └── libunistring5 (*)
+│   ├── librtmp1
+│   │   ├── libc6 (*)
+│   │   ├── libgmp10 (*)
+│   │   ├── libgnutls30
+│   │   │   └── libgnutls30t64 (*)
+│   │   ├── libhogweed6
+│   │   │   └── libhogweed6t64 (*)
+│   │   ├── libnettle8
+│   │   │   └── libnettle8t64 (*)
+│   │   └── zlib1g
+│   │       └── libc6 (*)
+│   ├── libssh-4
+│   │   ├── libc6 (*)
+│   │   ├── libgssapi-krb5-2 (*)
+│   │   ├── libssl3
+│   │   │   └── libssl3t64 (*)
+│   │   └── zlib1g (*)
+│   ├── libssl3t64 (*)
+│   ├── libzstd1
+│   │   └── libc6 (*)
+│   └── zlib1g (*)
+└── zlib1g (*)

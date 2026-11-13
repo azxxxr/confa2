@@ -70,6 +70,14 @@ public final class DependencyGraph {
         return cycles;
     }
 
+    public Set<List<String>> cycleEdges() {
+        Set<List<String>> result = new HashSet<>();
+        for (List<String> cycle : cycles()) {
+            result.add(List.of(cycle.get(cycle.size() - 2), cycle.get(cycle.size() - 1)));
+        }
+        return result;
+    }
+
     private void findCycles(String name, List<String> path, Set<String> finished, List<List<String>> cycles) {
         path.add(name);
         for (String dependency : dependenciesOf(name)) {

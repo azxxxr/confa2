@@ -1,8 +1,11 @@
 package depviz;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 final class MainTest {
     private static final String REPO_FILE = "tests/data/test_repo.txt";
@@ -11,7 +14,14 @@ final class MainTest {
     private MainTest() {
     }
 
-    static void run() {
+    private static Path outputDir;
+
+    static void prepare() throws IOException {
+        outputDir = Files.createTempDirectory("depviz-test");
+        outputDir.toFile().deleteOnExit();
+    }
+
+    static void run() throws IOException {
         testHelp();
         testGraphOutput();
         testBooleanFlags();
@@ -27,12 +37,17 @@ final class MainTest {
         expectOutput("Packages.gz", "-h");
     }
 
-    private static void testGraphOutput() {
-        expectOutput("1. D\n  2. B\n  3. C\n  4. A", "-t", "-r", REPO_FILE, "-p", "A");
-        expectOutput("Цикл: C зависит от A", "-t", "-r", "tests/data/cycle.txt", "-p", "A");
-        expectOutput("1. D", "-t", "-r", REPO_FILE, "-p", "D");
-        check(Main.EXIT_ERROR, "не описан", "-t", "-r", REPO_FILE, "-p", "Z");
-        check(Main.EXIT_ERROR, "Строка 2", "-t", "-r", "tests/data/invalid.txt", "-p", "A");
+    private static void testGraphOutput() throws IOException {
+        String svg = outputDir.resolve("a.svg").toString();
+        expectOutput("пакетов 4, связей 4", "-t", "-r", REPO_FILE, "-p", "A", "-o", svg);
+        Check.isTrue(Files.readString(Path.of(svg)).startsWith("<svg"), "SVG записан");
+        Check.isTrue(Files.readString(outputDir.resolve("a.d2")).contains("\"A\" -> \"B\""), "D2 записан");
+        expectOutput("└── C\n    └── D", "-t", "-r", REPO_FILE, "-p", "A", "-o", svg, "-a");
+        expectOutput("A (цикл)", "-t", "-r", "tests/data/cycle.txt", "-p", "A", "-o", svg, "--ascii-tree");
+        expectNoOutput("├──", "-t", "-r", REPO_FILE, "-p", "A", "-o", svg);
+        check(Main.EXIT_ERROR, "не описан", "-t", "-r", REPO_FILE, "-p", "Z", "-o", svg);
+        check(Main.EXIT_ERROR, "Строка 2", "-t", "-r", "tests/data/invalid.txt", "-p", "A", "-o", svg);
+        Check.equal(Path.of("dir/g.d2"), Main.d2FileFor(Path.of("dir/g.svg")), "имя файла D2");
     }
 
     private static void testBooleanFlags() {
@@ -81,6 +96,14 @@ final class MainTest {
 
     static void expectOutput(String expected, String... args) {
         check(Main.EXIT_OK, expected, args);
+    }
+
+    static void expectNoOutput(String unexpected, String... args) {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        PrintStream stream = new PrintStream(buffer, true, StandardCharsets.UTF_8);
+        int code = Main.run(args, stream, stream);
+        String text = buffer.toString(StandardCharsets.UTF_8);
+        Check.isTrue(code == Main.EXIT_OK && !text.contains(unexpected), "нет '" + unexpected + "' в выводе: " + text);
     }
 
     static void expectError(String expected, String... args) {
